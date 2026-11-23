@@ -17,6 +17,15 @@ body{
         object-position: 0px 0px;
     }
 }
+@keyframes appear{
+    0%{
+        transform: scale(0);
+    }
+    100% {
+        transfomr: scale(1);
+    }
+}
+
 #host{
     margin-left: auto;
     margin-right: auto;
@@ -28,6 +37,7 @@ body{
     animation-duration: 5s;
     animation-iteration-count: infinite;
 }
+
 a {
     color:white;
     background-color: black;
@@ -38,43 +48,45 @@ H1{
     display: flex;
     background-color: black;
     border: white solid 5px;
+    padding: 1%;
 }
 .speechSmall{
     margin-left: 40%;
     margin-right: 40%;
-    padding: 1%;
 }
 .speechC{
-    justify-content: center;
-    padding: 1%;
     margin-left: 20%;
     margin-right: 20%;
 }
 .speechR{
-    justify-content:center;
-    padding: 1%;
     margin-left: 30%;
     margin-right: 10%;
 }
 .speechL{
-    justify-content: center;
-    padding: 1%;
     margin-left: 10%;
     margin-right: 30%;
 }
-.mlog p{
+p{
     color: white;
     justify-content: center;
     display: flex;
     text-indent: 40px;
     font-size: large;
 }
+
 .mlog h2{
     color: white;
     justify-content: center;
     display: flex;
     text-indent: 40px;
 }
+.randmlog h2{
+    color: white;
+    justify-content: center;
+    display: block;
+    text-indent: 40px;
+}
+
 #end{
     font-size: 50px;
     padding: 3%;
@@ -90,14 +102,19 @@ span{
     border: white solid 5px;
     padding: 2%;
 }
+
 .topzone{
     display: flex;
     align-items:flex-start;
     justify-content: center;
 }
-.mainzone {
+
+#mainzone {
     display: flex;
+}
+.container {
     gap: 5px;
+    display: block;
     align-items:flex-start;
     padding: 30px;
     justify-content: center;
@@ -105,6 +122,7 @@ span{
     border: 5px white solid;
     border-radius: 20px;
 }
+
 .hostplace{
     padding: 50px;
     flex: 2;
@@ -115,6 +133,7 @@ span{
     margin-left: 30px;
     margin-right: 30px;
 }
+
 .photoplace {
     flex: 1;
     display:flex;
@@ -126,6 +145,7 @@ span{
     border: 5px white solid;
     padding: 20px;
 }
+
 .hostplace #host{
     width: 300px;
 }
@@ -135,11 +155,37 @@ span{
     margin-left: 0%;
     margin-right: 0%;
 }
+
 .buttonzone{
     justify-content: center;
     display:grid;
     padding: 20px;
 }
+
+.link {
+    background: none;
+    border: none;
+    justify-content: center;
+    display:flex;
+}
+
+.mlog .indentless{
+    text-indent: 0;
+}
+
+.randmlog{
+    background-color: black;
+    border: white solid 5px;
+    padding: 2%;
+    display: block;
+}
+
+
+
+.randmlog strong {
+    color:white;
+}
+
 #randbutton{
     padding: 60px;
     padding-top: 30px;
@@ -148,48 +194,6 @@ span{
     border: white 5px double;
     background-color: black;
     color: white;
-}
-.link {
-    background: none;
-    border: none;
-    justify-content: center;
-    display:flex;
-}
-.mlog .indentless{
-    text-indent: 0;
-
-}
-.belowzone {
-    gap: 5px;
-    display: block;
-    align-items:flex-start;
-    padding: 30px;
-    justify-content: center;
-    background-color: rgba(0, 0, 0, 0.582);
-    border: 5px white solid;
-    border-radius: 20px;
-}
-.randmlog{
-    background-color: black;
-    border: white solid 5px;
-    padding: 2%;
-    display: block;
-}
-.randmlog p{
-    color: white;
-    justify-content: center;
-    display: block;
-    text-indent: 40px;
-    font-size: large;
-}
-.randmlog h2{
-    color: white;
-    justify-content: center;
-    display: block;
-    text-indent: 40px;
-}
-.randmlog strong {
-    color:white;
 }
 #choicebutton{
     align-items: center;
@@ -206,12 +210,13 @@ span{
 }
 
 .color-circle {
-   display: flex;
-   width: 15px;
-   height: 15px;
-   margin-right: 8px;
-   border-radius: 50%;
-   cursor: pointer;
+    transform-origin: center;
+    display: flex;
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+    border-radius: 50%;
+    cursor: pointer;
 }
 
 #null {background-color: white;}
@@ -219,3 +224,4 @@ span{
 #Fields { background-color: crimson; }
 #Frost   { background-color: lightsteelblue; }
 #City  { background-color: mediumspringgreen; }
+

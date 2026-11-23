@@ -43,7 +43,7 @@ console.log(lstMax);
 
 let lstMin=0;
 
-let indexMem = -1;
+let indexMem = [-1,-1];
 
 $(".color-circle").hide();
 
@@ -64,12 +64,41 @@ function arrayCheck(key,array){
     return -1;
 };
 
+function setStyle(color,backgroundcolor,backgroundimg,desc,full){
+    $("#randbutton").css("border", "double " + color + " 5px");
+    $("#randbutton").css("color", color);
+    $("#choicebutton").css("border", "double " + color + " 5px");
+    $("#choicebutton").css("color", color);
+
+    $("#belowzone").css("background", backgroundcolor);
+    $("#belowzone").css("border", "solid " + color + " 5px");
+
+    $(".randmlog").html(desc);
+    $(".randmlog").css("border", "double " + color + " 5px");
+    $(".randmlog h2").css("color", color);
+
+    if (full == false) {
+        $("body").css("background-image", "url("+ backgroundimg +")")
+
+        $("h1").css("border", "solid " + color + " 5px");
+        $("h1").css("color", color);
+        $(".mlog").css("border", "solid " + color + " 5px");
+        $(".hostplace").css("border", "solid " + color + " 5px");
+        $(".photoplace img").css("border", "solid " + color + " 5px");
+        $(".mlog h2").css("color", color);
+        $(".mlog p").css("color", color);
+        $("#mainzone").css("background", backgroundcolor);
+        $("#mainzone").css("border", "solid " + color + " 5px");
+
+        $("a").css("color", color);
+    };
+};
 
 $("#randbutton").click(function(){
     
     let index = getRndInteger(lstMin,lstMax);
 
-    while (index == indexMem){
+    while (index == indexMem[0] || index == indexMem[1]){
         index = getRndInteger(lstMin,lstMax);
     };
 
@@ -77,22 +106,14 @@ $("#randbutton").click(function(){
     console.log(index);
     console.log(indexMem);
 
-    $("#randbutton").css("border", "double " + place.color[index] + " 5px");
-    $("#randbutton").css("color", place.color[index]);
-    $("#choicebutton").css("border", "double " + place.color[index] + " 5px");
-    $("#choicebutton").css("color", place.color[index]);
-
-    $(".belowzone").css("background", place.background[index]);
-    $(".belowzone").css("border", "solid " + place.color[index] + " 5px");
-
-    $(".randmlog").html(place.description[index]);
-    $(".randmlog").css("border", "double " + place.color[index] + " 5px");
-    $(".randmlog h2").css("color", place.color[index]);
+    setStyle(place.color[index],place.background[index],"",place.description[index],true);
 
     $("#null").show();
+    $("#null").css("animation-name", "appear");
+    $("#null").css("animation-duration", "0.2s");
 
-    indexMem = index;
-
+    indexMem[1] = indexMem[0];
+    indexMem[0] = index;
 });
 
 $("#choicebutton").click(function(){
@@ -101,60 +122,13 @@ $("#choicebutton").click(function(){
     let index = arrayCheck(userKey,place.keyword);
 
     if (index != -1){
-        $("#randbutton").css("border", "double " + place.color[index] + " 5px");
-        $("#randbutton").css("color", place.color[index]);
-        $("#choicebutton").css("border", "double " + place.color[index] + " 5px");
-        $("#choicebutton").css("color", place.color[index]);
-
-        $(".belowzone").css("background rgba(0, 0, 0, 0.582)");
-        $(".belowzone").css("border", "solid " + place.color[index] + " 5px");
-
-        $(".randmlog").html(place.description[index]);
-        $(".randmlog").css("border", "double " + place.color[index] + " 5px");
-        $(".randmlog h2").css("color", place.color[index]);
-
-        $("body").css("background-image", "url("+ place.backgroundimg[index] +")")
-
-        $("h1").css("border", "solid " + place.color[index] + " 5px");
-        $("h1").css("color", place.color[index]);
-        $(".mlog").css("border", "solid " + place.color[index] + " 5px");
-        $(".hostplace").css("border", "solid " + place.color[index] + " 5px");
-        $(".photoplace img").css("border", "solid " + place.color[index] + " 5px");
-        $(".mlog h2").css("color", place.color[index]);
-        $(".mlog p").css("color", place.color[index]);
-        $(".mainzone").css("background", place.background[index]);
-        $(".mainzone").css("border", "solid " + place.color[index] + " 5px");
-
-        $("a").css("color", place.color[index]);
-
+        setStyle(place.color[index],place.background[index],place.backgroundimg[index],place.description[index],false);
         $("#" + place.name[index]).show();
+        $("#" + place.name[index]).css("animation-name", "appear");
+        $("#" + place.name[index]).css("animation-duration", "0.2s");
     }
     else{
-        $("#randbutton").css("border", "double white 5px");
-        $("#randbutton").css("color", "white");
-        $("#choicebutton").css("border", "double white 5px");
-        $("#choicebutton").css("color", "white");
-
-        $(".belowzone").css("background", " rgba(0, 0, 0, 0.582)");
-        $(".belowzone").css("border", "solid white 5px");
-
-        $(".randmlog").html("<h2>Invalid input.</h2>");
-        $(".randmlog").css("border", "double white 5px");
-        $(".randmlog h2").css("color", "white");
-
-        $("body").css("background-image", "url(../images/background.png)")
-
-        $("h1").css("border", "solid white 5px");
-        $("h1").css("color", "white");
-        $(".mlog").css("border", "solid white 5px");
-        $(".hostplace").css("border", "solid white 5px");
-        $(".photoplace img").css("border", "solid white 5px");
-        $(".mlog h2").css("color", "white");
-        $(".mlog p").css("color", "white");
-        $(".mainzone").css("background rgba(0, 0, 0, 0.582)");
-        $(".mainzone").css("border", "solid white 5px");
-
-        $("a").css("color", "white");
+        setStyle("white"," rgba(0, 0, 0, 0.582)","../images/background.png","<h2>Invalid input.</h2>",false);
     }
 
 });
@@ -166,80 +140,24 @@ $(".color-circle").click(function(){
     let index = arrayCheck(this.id,place.name);
 
     if (index != -1){
-        $("#randbutton").css("border", "double " + place.color[index] + " 5px");
-        $("#randbutton").css("color", place.color[index]);
-        $("#choicebutton").css("border", "double " + place.color[index] + " 5px");
-        $("#choicebutton").css("color", place.color[index]);
-
-        $(".belowzone").css("background rgba(0, 0, 0, 0.582)");
-        $(".belowzone").css("border", "solid " + place.color[index] + " 5px");
-
-        $(".randmlog").html(place.description[index]);
-        $(".randmlog").css("border", "double " + place.color[index] + " 5px");
-        $(".randmlog h2").css("color", place.color[index]);
-
-        $("body").css("background-image", "url("+ place.backgroundimg[index] +")")
-
-        $("h1").css("border", "solid " + place.color[index] + " 5px");
-        $("h1").css("color", place.color[index]);
-        $(".mlog").css("border", "solid " + place.color[index] + " 5px");
-        $(".hostplace").css("border", "solid " + place.color[index] + " 5px");
-        $(".photoplace img").css("border", "solid " + place.color[index] + " 5px");
-        $(".mlog h2").css("color", place.color[index]);
-        $(".mlog p").css("color", place.color[index]);
-        $(".mainzone").css("background", place.background[index]);
-        $(".mainzone").css("border", "solid " + place.color[index] + " 5px");
-
-        $("a").css("color", place.color[index]);
+        setStyle(place.color[index],place.background[index],place.backgroundimg[index],place.description[index],false);
     }
     else{
-        $("#randbutton").css("border", "double white 5px");
-        $("#randbutton").css("color", "white");
-        $("#choicebutton").css("border", "double white 5px");
-        $("#choicebutton").css("color", "white");
-
-        $(".belowzone").css("background", " rgba(0, 0, 0, 0.582)");
-        $(".belowzone").css("border", "solid white 5px");
-
-        $(".randmlog").html("<h2>Let's see where fate takes us.</h2>");
-        $(".randmlog").css("border", "double white 5px");
-        $(".randmlog h2").css("color", "white");
-
-        $("body").css("background-image", "url(../images/background.png)")
-
-        $("h1").css("border", "solid white 5px");
-        $("h1").css("color", "white");
-        $(".mlog").css("border", "solid white 5px");
-        $(".hostplace").css("border", "solid white 5px");
-        $(".photoplace img").css("border", "solid white 5px");
-        $(".mlog h2").css("color", "white");
-        $(".mlog p").css("color", "white");
-        $(".mainzone").css("background rgba(0, 0, 0, 0.582)");
-        $(".mainzone").css("border", "solid white 5px");
-
-        $("a").css("color", "white");
+        setStyle("white"," rgba(0, 0, 0, 0.582)","../images/background.png","<h2>Let's see where fate takes us.</h2>",false);
     }
 
 });
 
 $(".color-circle").hover(
     function () {
-    $(this).css("transform", "scale(2)");
+    $(this).css("transform", "scale(1.5)");
     },
     function () {
     $(this).css("transform", "scale(1)");
     }
 );
 
-$("#randbutton").hover(
-    function () {
-    $(this).css("transform", "scale(1.1)");
-    },
-    function () {
-    $(this).css("transform", "scale(1)");
-    }
-);
-$("#choicebutton").hover(
+$(".button").hover(
     function () {
     $(this).css("transform", "scale(1.1)");
     },
