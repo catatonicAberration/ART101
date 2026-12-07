@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- All techy stuff goes here, inside HEAD -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Overall title of your page -->
+    <title>garden</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="garden.css">
+
+    <!-- jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Link to external JavaScript file -->
+    <script src="garden.js" defer></script>
+</head>
+
+<body>
+    <!-- Main content goes here, inside BODY -->
+    <label for="item-label">Item label</label>
+    <div class="controls">
+        <input id="item-label" type="text" autocomplete="off">
+        <button id="add-button" type="button">Add</button>
+    </div>
+    <p id="message" aria-live="polite"></p>
+    <ul id="items" aria-live="polite"></ul>
+</body>
+
+</html>

@@ -21,4 +21,7 @@ $("#character-b").click(function(){
         counter ++;
         turnA = true;
     }
+    if (counter > 2){
+        counter = 0;
+    }
 });
